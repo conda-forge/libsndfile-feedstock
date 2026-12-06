@@ -17,9 +17,56 @@ source:
     # downstream linking.
     # https://github.com/libsndfile/libsndfile/issues/827
     - disable_libs_private_pkgconfig.patch
+    # Security fixes backported from libsndfile master (no release after 1.2.2).
+    # Origin of every patch: recipe/patches/README.md
+    # CVE-2022-33065 (https://github.com/libsndfile/libsndfile/pull/979, issue https://github.com/libsndfile/libsndfile/issues/833)
+    # upstream https://github.com/libsndfile/libsndfile/commit/0754562e13d2e63a248a1c82f90b30bc0ffe307c
+    - patches/0001-mat4-mat5-fix-int-overflow-in-dataend-calculation.patch
+    # upstream https://github.com/libsndfile/libsndfile/commit/a5afea2e24080ddf5c7b8e26c29cdbd94ae8226b
+    - patches/0002-au-avoid-int-overflow-while-calculating-data_end.patch
+    # upstream https://github.com/libsndfile/libsndfile/commit/2f8eece78cc8b4dce6c95b3045867f0936714db8
+    - patches/0003-avr-fix-int-overflow-in-avr_read_header.patch
+    # upstream https://github.com/libsndfile/libsndfile/commit/2e9f71dd5d5c85b5bd4a0573d1fa05b5b89b33a7
+    - patches/0004-sds-fix-int-overflow-warning-in-sample-calculations.patch
+    # upstream https://github.com/libsndfile/libsndfile/commit/187451dbd3c044f9a76b6c1d950d458de0103180
+    - patches/0005-aiff-fix-int-overflow-when-counting-header-elements.patch
+    # upstream https://github.com/libsndfile/libsndfile/commit/5d5319300587e3d4a146332a2f48674ceb8a0257
+    - patches/0006-ircam-fix-int-overflow-in-ircam_read_header.patch
+    # upstream https://github.com/libsndfile/libsndfile/commit/39f2a4ffe5ab77d1cadc2057c2db046a9a3d5d65
+    - patches/0007-mat4-mat5-fix-int-overflow-when-calculating-blockwidth.patch
+    # upstream https://github.com/libsndfile/libsndfile/commit/6be8906740cdca067f12920bb4a63f728485aff0
+    - patches/0008-common-fix-int-overflow-in-psf_binheader_readf.patch
+    # upstream https://github.com/libsndfile/libsndfile/commit/71565532463b22c24824101845a533a67bff4c9c,
+    # refreshed for 1.2.2 by Debian (debian/patches/CVE-2022-33065/CVE-2022-33065-9.patch)
+    - patches/0009-nms_adpcm-fix-int-overflow-in-signal-estimate.patch
+    # upstream https://github.com/libsndfile/libsndfile/commit/3fb27a2c93a11dd3321b0b13140d89ebb39060cb
+    - patches/0010-nms_adpcm-fix-int-overflow-in-sf.frames-calc.patch
+    # upstream https://github.com/libsndfile/libsndfile/commit/09f8f8d5544d98a5a2d28504c02314a2a816ac37
+    - patches/0011-pcm-fix-int-overflow-in-pcm_init.patch
+    # upstream https://github.com/libsndfile/libsndfile/commit/49704025956f03751d3436a0bb42287cd7f434b6
+    - patches/0012-rf64-fix-int-overflow-in-rf64_read_header.patch
+    # upstream https://github.com/libsndfile/libsndfile/commit/9a829113c88a51e57c1e46473e90609e4b7df151
+    - patches/0013-ima_adpcm-fix-int-overflow-in-ima_reader_init.patch
+    # CVE-2024-50612
+    # upstream https://github.com/libsndfile/libsndfile/commit/4755f5bd7854611d92ad0f1295587b439f9950ba (https://github.com/libsndfile/libsndfile/pull/1045)
+    - patches/0014-ogg-better-error-checking-for-vorbis.patch
+    # CVE-2025-56226
+    # upstream https://github.com/libsndfile/libsndfile/commit/d9a35ea0d5c64c19dd635ae578e0028df8f66d6a (https://github.com/libsndfile/libsndfile/issues/1089)
+    - patches/0015-mpeg_l3_encode-fix-memory-leak-in-encoder-init.patch
+    # upstream https://github.com/libsndfile/libsndfile/commit/68f6c16fe1407eff4cdde158566694c3ed666c2f (https://github.com/libsndfile/libsndfile/issues/1089)
+    - patches/0016-sndfile-convert-fix-memory-leak.patch
+    # CVE-2026-37555
+    # upstream https://github.com/libsndfile/libsndfile/commit/3d63704f6654e8bc02fd5b97c069e7fd6a44e44c (https://github.com/libsndfile/libsndfile/pull/1123)
+    - patches/0017-ima_adpcm-fix-signed-integer-overflow-in-sf.frames.patch
+    # CVE-2025-52194
+    # upstream https://github.com/libsndfile/libsndfile/commit/7ff854d1e0bd9a751a9ff52ed980c62afced91fe (https://github.com/libsndfile/libsndfile/issues/1082)
+    - patches/0018-ircam-use-psf_lrintf-when-reading-samplerate.patch
+    # CVE-2024-50613
+    # upstream https://github.com/libsndfile/libsndfile/commit/ecbccc2f23de6cefd2d97842fc0333bb742a0625 (https://github.com/libsndfile/libsndfile/pull/1198)
+    - patches/0019-mpeg-sanitize-float-double-input-to-LAME.patch
 
 build:
-  number: 4
+  number: 5
   script: build
   variant:
     ignore_keys:
