@@ -35,7 +35,7 @@ requirements:
       then:
         - gnuconfig
         - make
-        - pkg-config
+        - pkgconf
     - if: win
       then:
         - cmake
