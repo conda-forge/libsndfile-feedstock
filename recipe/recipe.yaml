@@ -82,6 +82,7 @@ about:
   summary: libsndfile - a C library for reading and writing files containing sampled sound through one standard library interface
 
 extra:
+  feedstock-name: libsndfile
   recipe-maintainers:
     - hbredin
     - thomasfillon
